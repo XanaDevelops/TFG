@@ -3,12 +3,12 @@ AFRAME.registerComponent('tutorial-0', {
 
     init: function () {
         this.textStates = [
-            "Alça les dues mans",
-            "Moute als requadres",
-            "Selecciona els objectius",
+            "Raise both hands",
+            "Move to the platforms",
+            "Select the targets",
             //"Agafa i mou el cub",
             //"El projector",
-            "Has acabat el tutorial"
+            "You have finished the tutorial"
         ];
 
         this.tutorialState = 0;
@@ -98,7 +98,7 @@ AFRAME.registerComponent('tutorial-0', {
         console.log("[tutorial]: Iniciando case 1: Moute als requadres");
         this.el.setAttribute('player-config', { allowMovement: true })
         this.platformsRemaining = 2;
-        this.bActionTextEl.setAttribute('value', `Queden ${this.platformsRemaining} plataformes`);
+        this.bActionTextEl.setAttribute('value', `${this.platformsRemaining} platforms left`);
         this.spawnPlatformPositions = [];
 
         this.spawnPlatform = () => {
@@ -150,7 +150,7 @@ AFRAME.registerComponent('tutorial-0', {
         this.onPlatformHit = (evt) => {
             this.platformsRemaining--;
             if (this.bActionTextEl) {
-                this.bActionTextEl.setAttribute('value', `Queden ${this.platformsRemaining} plataformes`);
+                this.bActionTextEl.setAttribute('value', `${this.platformsRemaining} platforms left`);
             }
             if (this.platformsRemaining <= 0) {
                 this.advanceState();
@@ -168,7 +168,7 @@ AFRAME.registerComponent('tutorial-0', {
         this.sceneEl.removeEventListener('tuto-player-hit', this.onPlatformHit);
         
         this.buttonsRemaining = 3;
-        this.bActionTextEl.setAttribute('value', `Queden ${this.buttonsRemaining} botons`);
+        this.bActionTextEl.setAttribute('value', `${this.buttonsRemaining} buttons left`);
         
         // Centro de la semiesfera
         const center = { x: 0, y: 1.1, z: 0 };
@@ -229,7 +229,7 @@ AFRAME.registerComponent('tutorial-0', {
             
             this.buttonsRemaining--;
             if (this.bActionTextEl) {
-                this.bActionTextEl.setAttribute('value', `Queden ${this.buttonsRemaining} botons`);
+                this.bActionTextEl.setAttribute('value', `${this.buttonsRemaining} buttons left`);
             }
             if (this.buttonsRemaining <= 0) {
                 this.advanceState();

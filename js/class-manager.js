@@ -10,7 +10,7 @@ AFRAME.registerComponent('class-manager', {
         this.btnNext = document.getElementById('btnNext');
 
         if (this.txtNivell) {
-            this.txtNivell.setAttribute('value', `Nivell: ${this.classID}`);
+            this.txtNivell.setAttribute('value', `Level: ${this.classID}`);
         }
 
         if (this.btnNext) {
@@ -21,9 +21,9 @@ AFRAME.registerComponent('class-manager', {
         this.updateRemainingText = () => {
             if (!this.txtResultat) return;
             if (this.figures.length > 0) {
-                this.txtResultat.setAttribute('value', `Figures restants: ${this.figures.length}`);
+                this.txtResultat.setAttribute('value', `Figures left: ${this.figures.length}`);
             } else {
-                this.txtResultat.setAttribute('value', `Nivell completat!`);
+                this.txtResultat.setAttribute('value', `Level complete!`);
             }
         };
 
@@ -49,7 +49,7 @@ AFRAME.registerComponent('class-manager', {
 
         this.validationOkListener = (e) => {
             const meshID = e.detail.meshID;
-            this.showTemporaryResult("Correcte!");
+            this.showTemporaryResult("Correct!");
             
             const index = this.figures.findIndex(f => f.meshID === meshID || f.id === meshID);
             if (index !== -1) {
@@ -63,7 +63,7 @@ AFRAME.registerComponent('class-manager', {
         };
 
         this.validationFailListener = () => {
-            this.showTemporaryResult("Incorrecte!");
+            this.showTemporaryResult("Incorrect!");
         };
 
         this.figureDetectedListener = (e) => {
@@ -72,14 +72,14 @@ AFRAME.registerComponent('class-manager', {
                 const figureData = this.figures.find(f => f.meshID === meshID || f.id === meshID);
                 if (this.txtFigura) {
                     if (figureData && figureData.nom) {
-                        this.txtFigura.setAttribute('value', `Figura: ${figureData.nom}`);
+                        this.txtFigura.setAttribute('value', `Figure: ${figureData.nom}`);
                     } else {
-                        this.txtFigura.setAttribute('value', `Figura detectada`);
+                        this.txtFigura.setAttribute('value', `Figure detected`);
                     }
                 }
             } else {
                 if (this.txtFigura) {
-                    this.txtFigura.setAttribute('value', "Posa una figura en \nla plataforma");
+                    this.txtFigura.setAttribute('value', "Place a figure on \nthe platform");
                 }
             }
         };
